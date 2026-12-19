@@ -14260,7 +14260,7 @@ for(const e of E){
  e.run=function(){const r=r0.apply(this,arguments);try{if(r&&r.t&&!r.t.includes('（')&&!/^今年|^前陣子|^某個|^年底|^一個深夜|^這幾個月|^最近/.test(r.t)){const p=pick(TPRE);r.t=p+r.t+(chance(.6)?pick(sf):'')}}catch(e){}return r};
 }
 /* ---- p147：版本編號（設定頁與標題畫面顯示；更新後第一次開啟會提示） ---- */
-const APPV=167,APPD='2026-12-19',APPN="主畫面常駐動畫小人：會走路、風景隨人生階段變化、遇到好壞事會有反應";
+const APPV=168,APPD='2026-12-19',APPN="人生旁白、相簿、朋友圈、天災時事、人生遺憾、寵物、家族傳承、日記、結局劇本、難度；更自然的小人與更精緻的畫面";
 const verStr=n=>'v'+(n/100).toFixed(2);
 const verTxt=()=>`版本 ${verStr(APPV)}`;
 const _sh147=setHTML;
@@ -17090,18 +17090,19 @@ const ITEM195=[
  /*4 長者*/['<svg viewBox="0 0 40 40"><rect x="6" y="20" width="28" height="4" rx="2" fill="#a98467"/><rect x="9" y="24" width="3" height="8" fill="#6b4f3a"/><rect x="28" y="24" width="3" height="8" fill="#6b4f3a"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 30c-2-8-10-8-12-16 6 0 10 4 12 8 2-4 6-8 12-8-2 8-10 8-12 16z" fill="#e9a8b4"/></svg>']];
 function build195(st){const a=ITEM195[st];const row=(n,off)=>Array.from({length:n},(_,i)=>`<b style="left:${(i*(100/n)+off)}%">${a[(i+off|0)%2]}</b>`).join('');return row(6,3)+row(6,3)}
 function body195(){try{const a=avSelf(),g=a.g,age=S.age,o=a.o||{},f=a.sx==='女',bd=(o.build||0);
- const L=age<3?.55:age<7?.68:age<13?.82:age<19?.95:age>=70?.96:1,H=age<3?1.3:age<7?1.2:age<13?1.1:1,T=age<13?.88:1;
- const sh=(f?13:15.5)+bd*3+(g.bm-.5)*3,wa=(f?9.5:11.5)+bd*3.5+(g.bm-.5)*3,hp=(f?14.5:13)+bd*3+(g.bm-.5)*3;
- const hy=Math.round(46+26*T),th=24*L,sn=24*L,ar=18*(L*.5+.5),fa=17*(L*.5+.5),hh=Math.round(60*H),H0=hy+th+sn+8;
- const head=avSVG(a,hh).replace(/<circle cx="50" cy="50" r="49"[^>]*\/>/,'').replace(new RegExp('width="'+hh+'" height="'+hh+'"'),`x="${40-hh/2}" y="${Math.round(-4*H)}" width="${hh}" height="${hh}"`);
- const outf=avOutfit({job:a.job,age,sx:a.sx,o}),sk=avSkinCol(g.sk,g.ut),pant=age<19?'#5b6b8c':f&&outf.mode!=='formal'?'#4b5a78':'#3f4a5e',sy=Math.round(48*Math.min(1,T+.1));
- const leg=(x,s)=>`<g class="lg195 ${s}" style="transform-origin:${x}px ${hy}px"><rect x="${x-5}" y="${hy-2}" width="10" height="${th+3}" rx="5" fill="${pant}"/><g class="sn195 ${s}" style="transform-origin:${x}px ${hy+th}px"><rect x="${x-4.5}" y="${hy+th-2}" width="9" height="${sn}" rx="4.5" fill="${pant}"/><ellipse cx="${x+(s==='l'?-1:1)}" cy="${hy+th+sn+1}" rx="7" ry="3.8" fill="#33291f"/></g></g>`;
- const arm=(x,s)=>`<g class="am195 ${s}" style="transform-origin:${x}px ${sy}px"><rect x="${x-4}" y="${sy-3}" width="8" height="${ar+3}" rx="4" fill="${outf.mode==='formal'||outf.mode==='uniform'?outf.col:sk}"/><g class="fa195 ${s}" style="transform-origin:${x}px ${sy+ar}px"><rect x="${x-3.6}" y="${sy+ar-2}" width="7.2" height="${fa}" rx="3.6" fill="${sk}"/><circle cx="${x}" cy="${sy+ar+fa}" r="4.2" fill="${sk}"/></g></g>`;
- const tor=`<path d="M${40-sh} ${sy-2} Q40 ${sy-8} ${40+sh} ${sy-2} L${40+wa+1} ${hy-12} Q${40+hp} ${hy-4} ${40+hp} ${hy+4} L${40-hp} ${hy+4} Q${40-hp} ${hy-4} ${40-wa-1} ${hy-12}Z" fill="${outf.col}"/><rect x="${40-hp}" y="${hy-2}" width="${hp*2}" height="5" rx="2" fill="#0002"/>`;
- return `<svg viewBox="0 0 80 ${H0}" width="${Math.round(80*.95)}" height="${Math.round(H0*.95)}" class="bd195${age>=70?' old':''}">
- ${leg(40-hp*.45,'l')}${leg(40+hp*.45,'r')}<g class="up195" style="transform-origin:40px ${hy}px">${arm(40-sh-1.5,'l')}${arm(40+sh+1.5,'r')}${tor}${head}</g></svg>`}catch(e){return '<span style="font-size:48px">'+avatar()+'</span>'}}
+ const sc=age<3?.62:age<7?.74:age<13?.86:age<19?.95:1;
+ const sh=11.5+bd*2.2+(g.bm-.5)*2.5+(f?-1.2:0),wa=9.5+bd*2.5+(g.bm-.5)*2.5+(f?-1:0),hp=(f?11.5:10.5)+bd*2.2+(g.bm-.5)*2;
+ const hy=68,th=15,sn=15,ar=12,fa=11,sy=47;
+ const hs=avSVG(a,64).replace(/<circle cx="50" cy="50" r="49"[^>]*\/>/,'').replace(/<svg viewBox="0 0 100 100" width="64" height="64"/,'<svg viewBox="0 0 100 72" x="8" y="0" width="64" height="46" style="overflow:hidden"');
+ const outf=avOutfit({job:a.job,age,sx:a.sx,o}),sk=avSkinCol(g.sk,g.ut),pant=age<19?'#5b6b8c':f?'#4b5a78':'#3f4a5e';
+ const leg=(x,s)=>`<g class="lg195 ${s}" style="transform-origin:${x}px ${hy}px"><rect x="${x-4}" y="${hy-2}" width="8" height="${th+3}" rx="4" fill="${pant}"/><g class="sn195 ${s}" style="transform-origin:${x}px ${hy+th}px"><rect x="${x-3.7}" y="${hy+th-2}" width="7.4" height="${sn}" rx="3.7" fill="${pant}"/><ellipse cx="${x+(s==='l'?-.8:.8)}" cy="${hy+th+sn+.5}" rx="5.4" ry="3" fill="#33291f"/></g></g>`;
+ const arm=(x,s)=>`<g class="am195 ${s}" style="transform-origin:${x}px ${sy}px"><rect x="${x-3.4}" y="${sy-3}" width="6.8" height="${ar+3}" rx="3.4" fill="${outf.mode==='formal'||outf.mode==='uniform'?outf.col:sk}"/><g class="fa195 ${s}" style="transform-origin:${x}px ${sy+ar}px"><rect x="${x-3}" y="${sy+ar-2}" width="6" height="${fa}" rx="3" fill="${sk}"/><circle cx="${x}" cy="${sy+ar+fa}" r="3.6" fill="${sk}"/></g></g>`;
+ const skirt=f&&outf.mode!=='sport'&&outf.mode!=='uniform'?`<path d="M${40-hp} ${hy-6} L${40+hp} ${hy-6} L${40+hp+5} ${hy+13} Q40 ${hy+17} ${40-hp-5} ${hy+13}Z" fill="${outf.col}"/>`:'';
+ const tor=`<path d="M${40-sh} ${sy-2} Q40 ${sy-8} ${40+sh} ${sy-2} L${40+wa} ${hy-14} Q${40+hp} ${hy-6} ${40+hp} ${hy+3} L${40-hp} ${hy+3} Q${40-hp} ${hy-6} ${40-wa} ${hy-14}Z" fill="${outf.col}"/>`;
+ return `<svg viewBox="0 0 80 106" width="${Math.round(80*sc*.95)}" height="${Math.round(106*sc*.95)}" class="bd195${age>=70?' old':''}">
+ ${leg(40-hp*.5,'l')}${leg(40+hp*.5,'r')}<g class="up195" style="transform-origin:40px ${hy}px">${arm(40-sh-1.2,'l')}${arm(40+sh+1.2,'r')}${tor}${skirt}${hs}</g></svg>`}catch(e){return '<span style="font-size:48px">'+avatar()+'</span>'}}
 const PV195={
- desk:'<svg class="pr195 desk" viewBox="0 0 120 44"><rect x="4" y="0" width="112" height="7" rx="3" fill="#b98b5e"/><rect x="10" y="7" width="6" height="37" fill="#8f6a45"/><rect x="104" y="7" width="6" height="37" fill="#8f6a45"/><rect x="4" y="7" width="112" height="14" fill="#d5ae82"/></svg>',
+ desk:'<svg class="pr195 desk" viewBox="0 0 120 44" preserveAspectRatio="none"><rect x="4" y="0" width="112" height="7" rx="3" fill="#b98b5e"/><rect x="10" y="7" width="6" height="37" fill="#8f6a45"/><rect x="104" y="7" width="6" height="37" fill="#8f6a45"/><rect x="4" y="7" width="112" height="14" fill="#d5ae82"/></svg>',
  book:'<svg class="pr195 book" viewBox="0 0 40 14"><path d="M2 12L20 4l18 8V8L20 0 2 8z" fill="#fff" stroke="#999" stroke-width=".8"/><path d="M20 4v8" stroke="#999" stroke-width=".8"/></svg>',
  lap:'<svg class="pr195 lap" viewBox="0 0 44 30"><rect x="6" y="0" width="32" height="22" rx="3" fill="#6e7681"/><rect x="9" y="3" width="26" height="16" rx="1" fill="#9fd0f5" class="scr"/><rect x="0" y="22" width="44" height="5" rx="2" fill="#8b929b"/></svg>',
  bowl:'<svg class="pr195 bowl" viewBox="0 0 30 16"><path d="M2 2h26c0 8-6 13-13 13S2 10 2 2z" fill="#e8dccb" stroke="#b9a68b"/><ellipse cx="15" cy="2" rx="12" ry="2.5" fill="#d9a15a"/></svg>',
@@ -17144,6 +17145,8 @@ function setPose195(n){try{const e=sceneEl195();if(!e)return;const w=e.querySele
  w.className='who195 pose-'+n;e.classList.toggle('scroll',!!pd.scroll);
  const pr=e.querySelector('.props195');pr.innerHTML=pd.p.map(k=>PV195[k]).join('');
  const cp=e.querySelector('.cap195');const en=(typeof lgOn==='function'&&lgOn());cp.textContent=en?pd.en:pd.t;cp.classList.remove('show');void cp.offsetWidth;cp.classList.add('show')}catch(x){}}
+function petSVG195(t){return t==='貓'?'<svg viewBox="0 0 40 30"><g class="tl"><path d="M32 22q8-2 6-12" fill="none" stroke="#e39a4d" stroke-width="3" stroke-linecap="round"/></g><ellipse cx="18" cy="22" rx="13" ry="7" fill="#f0a95a"/><circle cx="9" cy="14" r="7" fill="#f0a95a"/><path d="M4 9l1-6 4 4zM14 9l-1-6-4 4z" fill="#f0a95a"/><circle cx="7" cy="14" r="1" fill="#333"/><circle cx="12" cy="14" r="1" fill="#333"/><rect x="8" y="27" width="3" height="3" rx="1.5" fill="#d9883c"/><rect x="22" y="27" width="3" height="3" rx="1.5" fill="#d9883c"/></svg>':'<svg viewBox="0 0 40 30"><g class="tl"><path d="M32 20q8-6 6-14" fill="none" stroke="#c99a5b" stroke-width="3" stroke-linecap="round"/></g><ellipse cx="18" cy="21" rx="14" ry="7.5" fill="#d9aa6a"/><circle cx="8" cy="13" r="7" fill="#d9aa6a"/><ellipse cx="3" cy="11" rx="3" ry="5" fill="#b9854a"/><circle cx="8" cy="13" r="1" fill="#333"/><circle cx="5" cy="16" r="1.2" fill="#333"/><rect x="8" y="26" width="3.5" height="4" rx="1.7" fill="#b9854a"/><rect x="24" y="26" width="3.5" height="4" rx="1.7" fill="#b9854a"/></svg>'}
+function setPet195(){try{const e=sceneEl195();if(!e||!S)return;let d=e.querySelector('.pet195');const p=S.pet196,ok=p&&!p.dead;if(!ok){if(d)d.remove();return}if(!d){d=document.createElement('div');d.className='pet195';e.appendChild(d)}if(d.dataset.k!==p.t){d.dataset.k=p.t;d.innerHTML=petSVG195(p.t)}}catch(x){}}
 function setFig195(){try{const e=sceneEl195();if(!e||!S)return;const fg=e.querySelector('.fig195');
  const k=S.name+'|'+S.gen+'|'+S.age+'|'+(S.dead?1:0)+'|'+(S.job?1:0)+'|'+S.happy%2;
  if(SC195.fk!==k){SC195.fk=k;fg.innerHTML=body195()}
@@ -17152,7 +17155,7 @@ function setFig195(){try{const e=sceneEl195();if(!e||!S)return;const fg=e.queryS
 function react195(c){try{const e=sceneEl195();if(!e)return;const w=e.querySelector('.who195'),fx=e.querySelector('.fx195');w.classList.remove('jump195','hit195','hop195');void w.offsetWidth;w.classList.add(c);setTimeout(()=>w.classList.remove(c),700);
  const t={jump195:['★','♪'],hit195:['…','!'],hop195:['♥','✦']}[c]||['✦'];for(let i=0;i<3;i++){const s=document.createElement('span');s.textContent=t[i%t.length];s.style.left=(42+i*8)+'%';s.style.animationDelay=(i*90)+'ms';fx.appendChild(s);setTimeout(()=>s.remove(),1300)}}catch(x){}}
 const _rd195=render;render=function(){const pre=(()=>{try{return S&&!S.dead?{age:S.age,ln:S.log.reduce((n,y)=>n+y.lines.length,0),bad:S.log.reduce((n,y)=>n+y.lines.filter(l=>l.c==='bad').length,0),good:S.log.reduce((n,y)=>n+y.lines.filter(l=>l.c==='good').length,0)}:null}catch(e){return null}})();
- const r=_rd195.apply(this,arguments);try{if(!S)return r;sceneEl195();setFig195();
+ const r=_rd195.apply(this,arguments);try{if(!S)return r;sceneEl195();setFig195();setPet195();
  const nb=S.log.reduce((n,y)=>n+y.lines.filter(l=>l.c==='bad').length,0),ng=S.log.reduce((n,y)=>n+y.lines.filter(l=>l.c==='good').length,0),key=S.name+'|'+S.gen;
  if(SC195.key!==key){SC195.key=key;SC195.age=S.age;SC195.bad=nb;SC195.good=ng}
  else{if(nb>SC195.bad)react195('hit195');else if(ng>SC195.good)react195('hop195');else if(S.age>SC195.age)react195('jump195');SC195.age=S.age;SC195.bad=nb;SC195.good=ng}}catch(x){}return r};
@@ -17170,7 +17173,7 @@ try{const st=document.createElement('style');st.textContent=`
 .near195{position:absolute;left:0;right:0;bottom:22%;height:46%;width:200%;animation:scroll195 24s linear infinite;animation-play-state:paused}#scene195.scroll .near195{animation-play-state:running}
 .near195 b{position:absolute;bottom:0;width:calc(100%/12*.9);max-width:46px;height:100%}.near195 svg{width:100%;height:100%}
 .who195{position:absolute;left:50%;bottom:15%;width:140px;margin-left:-70px;height:120px;transform-origin:50% 100%}
-.fig195{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;transform-origin:50% 100%}.fig195 svg{display:block;overflow:visible}
+.fig195{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;transform-origin:50% 100%}.fig195>svg{display:block;overflow:visible}
 .props195{position:absolute;inset:0;pointer-events:none}.pr195{position:absolute;display:block}
 .sh195{position:absolute;left:40px;right:40px;bottom:-4px;height:7px;border-radius:50%;background:#0002}
 .cap195{position:absolute;left:10px;top:8px;font-size:12px;padding:2px 9px;border-radius:99px;background:#ffffffb8;color:#456;opacity:0;white-space:nowrap}.cap195.show{animation:cap195 2.8s ease-out}
@@ -17192,8 +17195,8 @@ try{const st=document.createElement('style');st.textContent=`
 @keyframes fw195{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-4deg)}}
 @keyframes swy195{0%,100%{transform:translateX(-1.6px) rotate(-1.2deg)}50%{transform:translateX(1.6px) rotate(1.2deg)}}
 /* 書桌類：桌子遮住下半身 */
-.pose-study .pr195.desk,.pose-work .pr195.desk,.pose-eat .pr195.desk{left:10px;bottom:0;width:120px;height:44px}
-.pose-study .pr195.book{left:50px;bottom:38px;width:40px}.pose-work .pr195.lap{left:48px;bottom:40px;width:44px}.pose-eat .pr195.bowl{left:55px;bottom:42px;width:30px}
+.pose-study .pr195.desk,.pose-work .pr195.desk,.pose-eat .pr195.desk{left:10px;bottom:0;width:120px;height:34px}
+.pose-study .pr195.book{left:50px;bottom:30px;width:40px}.pose-work .pr195.lap{left:48px;bottom:32px;width:44px}.pose-eat .pr195.bowl{left:55px;bottom:33px;width:30px}
 .pose-study .am195.l{transform:rotate(-30deg)}.pose-study .am195.r{transform:rotate(30deg);animation:wr195 2.4s ease-in-out infinite}
 .pose-work .am195.l{animation:ty195 .22s linear infinite}.pose-work .am195.r{animation:ty195 .22s linear infinite reverse}
 @keyframes ty195{0%,100%{transform:rotate(26deg)}50%{transform:rotate(36deg)}}
@@ -17203,10 +17206,10 @@ try{const st=document.createElement('style');st.textContent=`
 .pose-eat .am195.r{animation:eat195 2.2s ease-in-out infinite}.pose-eat .am195.l{transform:rotate(-24deg)}
 @keyframes eat195{0%,45%,100%{transform:rotate(24deg)}60%,80%{transform:rotate(150deg)}}
 /* 喝茶、滑手機、看書 */
-.pose-tea .am195.r{animation:eat195 3s ease-in-out infinite}.pose-tea .pr195.cup{left:58px;bottom:44px;width:20px;animation:cupm195 3s ease-in-out infinite}
+.pose-tea .am195.r{animation:eat195 3s ease-in-out infinite}.pose-tea .pr195.cup{left:58px;bottom:34px;width:20px;animation:cupm195 3s ease-in-out infinite}
 @keyframes cupm195{0%,45%,100%{transform:translate(18px,16px)}60%,80%{transform:translate(2px,-30px)}}
 .pose-tea .stm path,.pose-tea .stm{animation:stm195 1.6s ease-in-out infinite}@keyframes stm195{50%{opacity:.3}}
-.pose-phone .am195.r{transform:rotate(125deg)}.pose-phone .pr195.phone{left:54px;bottom:52px;width:12px;transform:rotate(8deg)}.pose-phone .fig195{animation:breath195 2.2s infinite}
+.pose-phone .am195.r{transform:rotate(125deg)}.pose-phone .pr195.phone{left:56px;bottom:50px;width:12px;transform:rotate(8deg)}.pose-phone .fig195{animation:breath195 2.2s infinite}
 .pose-read .am195.r{transform:rotate(105deg)}.pose-read .am195.l{transform:rotate(-105deg)}.pose-read .pr195.book{left:50px;bottom:36px;width:40px;animation:bob195 2.6s ease-in-out infinite}
 /* 睡覺 */
 .pose-sleep .fig195{transform:translate(-4px,-14px) rotate(-90deg);transform-origin:50% 55%;animation:none}.pose-sleep .am195,.pose-sleep .lg195{animation:none}
@@ -17247,7 +17250,172 @@ try{const st=document.createElement('style');st.textContent=`
 @keyframes hit195{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-5deg)}45%{transform:translateX(6px) rotate(4deg)}70%{transform:translateX(-3px)}}
 @keyframes hop195{0%,100%{transform:none}30%{transform:translateY(-14px)}55%{transform:none}75%{transform:translateY(-7px)}}
 @keyframes fx195{0%{opacity:0;transform:translateY(8px)}25%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+.pet195{position:absolute;left:calc(50% - 98px);bottom:calc(15% - 2px);width:38px;animation:pet195 .5s ease-in-out infinite}.pet195 svg{display:block;overflow:visible}.pet195 .tl{transform-box:fill-box;transform-origin:0 100%;animation:tail195 .6s ease-in-out infinite alternate}
+@keyframes pet195{50%{transform:translateY(-3px)}}@keyframes tail195{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+#scene195.dead .pet195,.pose-sleep~.pet195{animation:none}
+.far195{position:absolute;left:0;right:0;bottom:20%;height:44%;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60V34Q40 8 80 30T160 26T240 30T300 34V60Z' fill='%2394b99a'/%3E%3Cpath d='M0 60V44Q50 24 100 42T200 40T300 44V60Z' fill='%23a9c9a4'/%3E%3C/svg%3E") repeat-x bottom/300px 100%}
+#scene195.scroll .far195{animation:far195 60s linear infinite}@keyframes far195{to{background-position:-300px 0}}
+#scene195{box-shadow:0 10px 26px -14px rgba(50,70,50,.5),inset 0 0 40px rgba(255,255,255,.18)}
+.gd195{background:linear-gradient(var(--g),color-mix(in srgb,var(--g) 80%,#6a8f58));background-image:repeating-linear-gradient(90deg,#ffffff12 0 6px,transparent 6px 14px),linear-gradient(var(--g),color-mix(in srgb,var(--g) 80%,#6a8f58))}
+.bar i{position:relative;overflow:hidden}.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.42),rgba(255,255,255,0) 65%)}
+#ageBtn{box-shadow:0 12px 26px -8px rgba(60,100,80,.6),inset 0 2px 0 rgba(255,255,255,.25)}
+.yr{box-shadow:0 8px 22px -14px rgba(60,40,20,.35)}.chip{box-shadow:0 1px 0 #fff8 inset}
 @media (prefers-reduced-motion:reduce){.fig195,.sh195,.near195,.cl195,.sun195,.lg195,.am195,.pr195,.cap195{animation:none!important}.cap195{opacity:1}}`;document.head.appendChild(st)}catch(e){}
+
+/* ===== p196：十個新方向（旁白、相簿、朋友圈、天災時事、遺憾、寵物、家族傳承、日記、結局劇本、難度） ===== */
+const PL196=(k,d)=>{try{return lsGet(PREFK,{})[k]==null?d:lsGet(PREFK,{})[k]}catch(e){return d}};
+PERSON182.push('diary196','alb196','news196','reg196','pet196','nar196','petY196','trav196','fr196');
+const DF196=[['輕鬆','好事照舊、壞事減輕三成',.7,1],['標準','原本的難度',1,1],['殘酷','壞事加重三成、好事略減',1.3,.9],['地獄','壞事加重七成、好事打八折，中年後身體每年多衰退',1.7,.8]];
+const dfi196=()=>Math.max(0,Math.min(3,PL196('df',1)|0));
+/* ---- 1. 每年旁白 ---- */
+const NO196=['春天來得很早','這一年的夏天特別長','秋風悄悄吹進窗縫','冬天的第一波冷氣團來了','日子像往常一樣流過去','年尾的街上亮起了燈','雨下了好幾個星期','天氣一下子轉涼','城市比去年更吵了一點'];
+function nar196(){const a=S.age,m=[],mood=[];
+ if(a<4)m.push('世界對你來說還很大，也很新','你學會了一些昨天還不會的事');
+ else if(a<7)m.push('你的問題比大人的答案還多','你開始分辨什麼叫做朋友');
+ else if(S.school)m.push('你背著書包穿過熟悉的走廊','你在課本與考卷之間慢慢長大','下課鐘一響，操場上全是奔跑的聲音');
+ else if(S.job&&a<65)m.push(`你在${S.job.t}的位置上繼續撐著`,'你又一次在下班的人潮裡回家','日曆上的格子被工作一格一格填滿');
+ else if(a>=65||(S.flags&&S.flags.retired))m.push('你把早晨留給了茶和報紙','你開始習慣慢慢走路，慢慢看','過去的事偶爾自己浮上來，像舊相簿被風吹開');
+ else m.push('你還在找下一步該往哪裡走','你的日子沒有人催，卻也沒有人等');
+ if(S.happy>=78)mood.push('心裡有些輕盈的東西','你笑的次數比去年多');
+ if(S.happy<=30)mood.push('心裡有一塊地方悶悶的','你常常對著窗外發呆');
+ if(S.stress>=70)mood.push('肩膀緊得像一條拉直的線');
+ if(S.money<0)mood.push('帳單比月亮還準時');
+ if(S.partner)mood.push('身邊有人陪著，日子溫了一點');
+ if(S.health<35)mood.push('身體開始提醒你該慢下來');
+ const pk=(L,k)=>{const o=L.filter((_,i)=>i!==S.nar196?.[k]),o2=o.length?o:L;const v=o2[Math.floor(Math.random()*o2.length)];S.nar196=S.nar196||{};S.nar196[k]=L.indexOf(v);return v};
+ return `${pk(NO196,'o')}，${pk(m,'m')}${mood.length?'；'+pk(mood,'d'):''}。`}
+/* ---- 3. 朋友圈 ---- */
+const FP196=[['升遷成主管了',1],['買了新房子',2],['結婚了',1],['換到更好的公司',1],['出國旅行，貼了好多照片',0],['生了小寶寶',0],['開始創業',1],['考上了研究所',1],['年終拿到很多獎金',1],['住院開刀了，大家都在關心',-1],['被公司裁員了',-1],['剛跑完人生第一場馬拉松',0],['搬到另一個城市重新開始',0],['家裡養了新的小狗',0]];
+function friends196(){const l=[];(S.friends||[]).forEach(f=>l.push(f));try{if(S.wk){(S.wk.peers||[]).forEach(x=>l.push(x))}}catch(e){}return l}
+function news196(){const L=friends196();if(!L.length)return;S.news196=S.news196||[];const nw=netWorth();
+ L.forEach(f=>{if(f.w196==null)f.w196=Math.round(Math.max(0,nw)*R(60,140)/100+R(-150000,200000));else f.w196=Math.round(f.w196*(1+R(0,7)/100)+R(0,120000))});
+ const n=Math.min(2,1+(chance(.4)?1:0));for(let i=0;i<n;i++){const f=pick(L),p=pick(FP196);S.news196.push({age:S.age,n:f.n,t:p[0],v:p[1]});
+  if(p[1]>0&&chance(.12)&&nw<(f.w196||0)){chg('stress',1);S.news196[S.news196.length-1].cmp='看到這則動態，你忍不住想了想自己的處境。'}
+  else if(p[1]>=0&&(f.rel||0)>60&&chance(.25)){chg('happy',1);S.news196[S.news196.length-1].cmp='你替他高興。'}}
+ if(S.news196.length>40)S.news196=S.news196.slice(-40)}
+/* ---- 2. 相簿 ---- */
+function album196(){try{const Ls=S.log[S.log.length-1];if(!Ls)return;const k=/結婚|出生|畢業|考上|錄取|創業|升職|升遷|買了|移民|退休|得獎|冠軍|當選|孫|畢業典禮/;
+ for(const l of Ls.lines){const t=(l.t||'').replace(/<[^>]+>/g,'');if(k.test(t)&&!/成就解鎖|預告|今年目標/.test(t)){S.alb196=S.alb196||[];if(!S.alb196.some(x=>x.age===S.age)){S.alb196.push({age:S.age,y:calYear(),t:t.slice(0,60),h:S.happy,st:stageOf(S.age)});if(S.alb196.length>70)S.alb196.shift()}break}}}catch(e){}}
+/* ---- 5. 遺憾 ---- */
+function regrets196(){const a=S.age,L=[];S.reg196=S.reg196||{};const R_=(id,t,fix,cost)=>{L.push({id,t,fix,cost:cost||0,done:!!S.reg196[id]})};
+ if(a>=40&&!S.partner)R_('love','一直沒有遇到可以牽手走一輩子的人','報名交友社團，認識新朋友');
+ if(a>=40&&!(S.kids&&S.kids.length))R_('kid','身邊沒有孩子，家裡總是安靜','到育幼機構當志工，陪孩子長大');
+ if(a>=35&&S.edu<3)R_('edu','學業沒有好好完成','報名夜間進修，補上學位',30000);
+ if(a>=40&&(S.friends||[]).length<=1)R_('fri','身邊能說話的朋友太少了','主動聯絡老同學，重新連結');
+ if(a>=50&&!(S.flags&&S.flags.trav196))R_('trav','沒有好好出去看過這個世界','安排一趟遠行',150000);
+ if(a>=45&&S.happy<45)R_('rest','這些年一直在撐，沒有好好為自己活過','給自己一段長假，停下來',60000);
+ return L}
+function fixReg196(id){const r=regrets196().find(x=>x.id===id);if(!r||r.done)return;if(r.cost&&S.money<r.cost)return B('現金不足。');S.money-=r.cost;S.reg196[id]=S.age;
+ if(id==='love'){chg('happy',6);S.friends.push(newFriend('朋友'))}else if(id==='kid'){chg('happy',7);chg('stress',-3)}else if(id==='edu'){S.edu=Math.max(S.edu,3);chg('smarts',4);chg('happy',3)}
+ else if(id==='fri'){S.friends.push(newFriend('朋友'),newFriend('朋友'));chg('happy',5)}else if(id==='trav'){S.flags.trav196=1;chg('happy',10);chg('stress',-6)}else{chg('happy',8);chg('stress',-8);chg('health',3)}
+ return G(`你補上了一個遺憾：${r.t}。`)}
+/* ---- 6. 寵物 ---- */
+const PN196=['小白','奶茶','黑糖','麻糬','阿福','豆豆','胖虎','可樂','毛毛','Lucky','Momo','栗子'];
+function pet196(){try{if(S.flags.pet&&!S.pet196){S.pet196={t:S.flags.pet,n:pick(PN196),age:0,bond:30,petY:-1}}
+ const p=S.pet196;if(!p||p.dead)return;p.age++;p.bond=cl(p.bond+(p.petY===S.age-1?2:-3));
+ const life=p.t==='貓'?R(14,19):R(11,16);
+ if(p.age>=life){p.dead=S.age;S.flags.pet=null;chg('happy',-10);log(`陪了你 ${p.age} 年的${p.t}${p.n}，安靜地離開了。`,'bad');return}
+ if(chance(.12)){const c=Math.min(S.money,3000);S.money-=c;log(`${p.n}生病了，看獸醫花了 NT$${c.toLocaleString()}。`,'bad')}
+ else if(chance(.3))log(pick([`${p.n}今天又把拖鞋叼到你面前。`,`${p.n}靠在你腳邊睡著了。`,`${p.n}把家裡弄得一團亂，你卻笑了。`]),'good'),chg('happy',1)}catch(e){}}
+/* ---- 7. 家族傳承 ---- */
+const HR196=[['jade','祖傳玉鐲','傳給下一代時，新人生起始存款多 NT$100,000'],['photo','泛黃的全家福','傳承時，新人生快樂 +5'],['recipe','阿嬤的食譜本','傳承時，新人生健康 +4'],['watch','祖父留下的懷錶','傳承時，新人生智力 +3'],['key','老家的鑰匙','傳承時，新人生起始存款多 NT$60,000']];
+const MO196=[['勤儉持家','新人生起始存款加成翻倍'],['耕讀傳家','新人生智力 +5'],['和氣生財','新人生快樂 +6、人緣較好'],['行善積德','新人生健康 +3、快樂 +3']];
+function fam196(){S.fam196=S.fam196||{rep:0,heir:[],motto:-1,gen:1};return S.fam196}
+function repNow196(){let r=Math.floor(Math.max(0,netWorth())/5000000);try{r+=Math.floor(Object.keys(lsGet(ACHK,{})).length/8)}catch(e){}if(S.pol&&S.pol.rep)r+=Math.floor(S.pol.rep/25);return r}
+/* ---- 9. 結局劇本 ---- */
+const EN196=[
+ ['傳奇富豪','你留下的不只是錢，還有一個讓人記住名字的故事。',S=>netWorth()>=1e8],
+ ['家族之光','孩子與孫子圍在身邊，你的家是這一生最大的作品。',S=>S.kids&&S.kids.length>=3],
+ ['平凡幸福','沒有轟轟烈烈，但每個早晨都有人和你說早安。',S=>S.happy>=68&&S.partner&&S.kids&&S.kids.length>=1],
+ ['求知一生','你把好奇心帶進了最後一天，書桌上還攤著沒讀完的書。',S=>S.smarts>=88],
+ ['溫柔的人','你幫過的人，比你記得的還多。',S=>(S.net||0)>=3],
+ ['浪子回頭','你走過彎路，最後還是走回光亮的地方。',S=>S.record&&S.happy>=50],
+ ['孤獨的隱者','你一個人把日子過得很安靜，也過得很完整。',S=>!S.partner&&(S.friends||[]).length<=1],
+ ['早逝的流星',  '你的時間不長，卻亮得讓人記得。',S=>S.age<40],
+ ['拚命三郎','你的人生有一半在工作裡，另一半也在想著工作。',S=>S.stress>=65],
+ ['波瀾人生','起起伏伏，你都走過了，這就是你的故事。',S=>true]];
+function ending196(){const e=EN196.find(x=>{try{return x[2](S)}catch(_){return false}})||EN196[EN196.length-1];let n=1;try{const s=new Set(lsGet('lifesim_end196',[]));s.add(e[0]);localStorage.setItem('lifesim_end196',JSON.stringify([...s]));n=s.size}catch(_){}return {t:e[0],s:e[1],n}}
+/* ---- 年度掛鉤 ---- */
+const _y196=yearly;yearly=function(){let b=null;try{if(S&&!S.dead)b={h:S.health,p:S.happy,s:S.stress}}catch(e){}
+ const r=_y196.apply(this,arguments);
+ try{if(!S||S.dead)return r;
+  const df=DF196[dfi196()];
+  if(b){const sc=(k,v0,inv)=>{const d=S[k]-v0,bad=inv?d>0:d<0;if(d)S[k]=cl(v0+Math.round(d*(bad?df[2]:df[3])))};sc('health',b.h);sc('happy',b.p);sc('stress',b.s,1);
+   if(dfi196()===3&&S.age>40){chg('health',-1);if(chance(.3))chg('stress',1)}}
+  if(!(typeof lgOn==='function'&&lgOn()))log(nar196(),'');
+  news196();pet196();album196();
+  if(S.age===55||S.age===70){if(regrets196().some(x=>!x.done))log('你開始整理人生，心裡浮現幾件一直放不下的事。（人生頁可以看「人生遺憾」）','')}
+  const f=fam196();if(S.age%5===0)f.rep=Math.max(f.rep,repNow196())}catch(e){}return r};
+/* ---- 事件：天災時事、寵物、傳家物 ---- */
+E69('dz_quake',0,100,1,()=>true,()=>({t:'深夜，房子劇烈搖晃，是大地震。',c:[
+ ch('躲到桌子底下',()=>{chg('stress',4);if(S.house&&chance(.4)){const l=Math.round(S.house.value*.04);S.house.value-=l;return B('你平安，但房子受損，價值少了 NT$'+l.toLocaleString()+'。')}return N('搖了很久才停，你安然無恙。')}),
+ ch('衝出門外',()=>{if(chance(.25)){chg('health',-6);return B('你在樓梯間跌了一跤，受了點傷。')}chg('stress',3);return N('你站在街上和鄰居一起等天亮。')})]}));
+E69('dz_typhoon',0,100,1.3,()=>true,()=>({t:'強颱逼近，明天可能停班停課。',c:[
+ ch('提前備糧、固定門窗',()=>{S.money-=1500;chg('stress',-1);return G('颱風來了，你家平安度過。')}),
+ ch('不理它',()=>{if(chance(.4)){S.money-=Math.min(S.money,6000);chg('stress',3);return B('窗戶被吹壞了，積水也淹進家裡。')}return N('這次風雨沒你想像的大。')})]}));
+E69('dz_rec',22,62,1.1,()=>true,()=>({t:'景氣急轉直下，新聞天天在談裁員潮。',c:[
+ ch('趁機進修，讓自己更值錢',()=>{S.money-=Math.min(S.money,20000);chg('smarts',3);chg('stress',2);return G('你把不安化成了動力。')}),
+ ch('縮衣節食，存錢過冬',()=>{chg('happy',-2);chg('stress',2);return N('你把花費壓到最低，等風頭過去。')}),
+ ch('相信公司，照常過日子',()=>{if(S.job&&chance(.25)){S.job=null;chg('stress',6);return B('公司還是裁員了，你失業了。')}return N('這次沒波及到你。')})]}));
+E69('dz_infl',20,90,1.1,()=>S.money>50000,()=>{const l=Math.round(S.money*.03);S.money-=l;return B(`物價一路上漲，你的存款實質縮水，感覺少了 NT$${l.toLocaleString()}。`)});
+E69('dz_boom',25,70,.8,()=>!!S.house,()=>{const g=Math.round(S.house.value*.08);S.house.value+=g;return G(`房市升溫，你的房子市值多了 NT$${g.toLocaleString()}。`)});
+E69('dz_heat',0,100,.9,()=>S.age<8||S.age>60,()=>{chg('health',-3);return B('連日高溫，家裡冷氣開不停，身體有些吃不消。')});
+E69('pet2',20,70,1.2,()=>!S.flags.pet&&(!S.pet196||S.pet196.dead),()=>({t:'一隻流浪貓（或狗）跟著你回到家門口，眼睛亮亮的。',c:[
+ ch('帶牠回家',()=>{const t=pick(['貓','狗']);S.flags.pet=t;S.pet196={t,n:pick(PN196),age:0,bond:30,petY:-1};chg('happy',6);return G(`你收養了一隻${t}，取名${S.pet196.n}。`)}),
+ ch('幫牠找個家',()=>{chg('happy',1);return N('你貼了領養文，最後牠找到了好人家。')})]}));
+E69('hr_item',22,75,1.4,()=>{const f=fam196();return f.heir.length<HR196.length},()=>{const f=fam196(),L=HR196.filter(x=>!f.heir.includes(x[0])),x=pick(L);f.heir.push(x[0]);chg('happy',3);return G(`你在整理老東西時，找到了「${x[1]}」。它會成為家族的傳家物。`)});
+E69('reg_talk',58,80,1.2,()=>regrets196().some(x=>!x.done),()=>{const r=regrets196().filter(x=>!x.done);const x=pick(r);return {t:`最近你常常想起一件事：${x.t}。`,c:[
+ ch(x.fix+(x.cost?`（NT$${x.cost.toLocaleString()}）`:''),()=>fixReg196(x.id)||N('現在還沒辦法。')),
+ ch('讓它過去吧',()=>{chg('happy',-2);return N('你嘆了口氣，把這件事收回心底。')})]}});
+/* ---- 家族傳承：換代時套用 ---- */
+const _as196=applySuccession;applySuccession=function(r,k){let f=null;try{f=fam196();f.rep=Math.max(f.rep,repNow196());f.pnw=Math.max(0,netWorth())}catch(e){}
+ const g0=S.gen,res=_as196.apply(this,arguments);
+ try{if(S.gen>g0&&f){S.fam196=f;f.gen=S.gen;let m=Math.min(600000,f.rep*20000);if(f.motto===0)m*=2;if(f.heir.includes('jade'))m+=100000;if(f.heir.includes('key'))m+=60000;S.money+=m;
+  if(f.heir.includes('photo'))chg('happy',5);if(f.heir.includes('recipe'))chg('health',4);if(f.heir.includes('watch'))chg('smarts',3);
+  if(f.motto===1)chg('smarts',5);if(f.motto===2)chg('happy',6);if(f.motto===3){chg('health',3);chg('happy',3)}
+  if(m>0||f.heir.length||f.motto>=0)log(`家族的名聲與傳家物帶來了一點底氣${m?`（起始存款 +NT$${m.toLocaleString()}）`:''}。`,'good')}}catch(e){}return res};
+/* ---- 結局：劇本＋日記 ---- */
+const _se196=showEnd;showEnd=function(){const r=_se196.apply(this,arguments);
+ try{const mb=document.getElementById('modalBody');if(mb&&mb.insertAdjacentHTML&&!document.getElementById('en196')){const e=ending196(),d=Object.entries(S.diary196||{}).slice(-4);
+  mb.insertAdjacentHTML('afterbegin',`<div id="en196" style="margin:8px 0 12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--acc,#5b8a72) 12%,var(--card,#fff));border:1px solid var(--line,#0002)"><div class="sub" style="margin:0">這一生的劇本</div><div style="font-size:20px;font-weight:700;margin:2px 0">${e.t}</div><div class="sub" style="margin:0">${e.s}</div><div class="sub" style="margin-top:6px">已收集結局：${e.n} / ${EN196.length}</div>${d.length?`<div class="sub" style="margin-top:8px"><b>你的日記</b></div>${d.map(([a,t])=>`<div class="sub">${a} 歲：${esc(t)}</div>`).join('')}`:''}</div>`)}}catch(x){}return r};
+/* ---- 人生頁：新區塊 ---- */
+function sec196(t,b){return `<details style="margin:10px 0"><summary>${t}</summary>${b}</details>`}
+function views196(){const f=fam196(),L=regrets196(),p=S.pet196,ns=(S.news196||[]).slice(-12).reverse(),al=(S.alb196||[]).slice().reverse(),dy=Object.entries(S.diary196||{}).reverse();let h='';
+ /* 日記 */
+ h+=sec196(`日記本（${dy.length} 篇）`,`<div class="sub">今年想對自己說一句話（最多 40 字）。結局時會一起出現。</div><textarea id="dy196" rows="2" maxlength="40" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:15px" placeholder="例如：今年學會了慢一點。">${esc((S.diary196||{})[S.age]||'')}</textarea><button class="btn" data-a="k196:dy:save">寫下今年（${S.age} 歲）</button>${dy.slice(0,8).map(([a,t])=>`<div class="sub"><b>${a} 歲</b>　${esc(t)}</div>`).join('')}`);
+ /* 相簿 */
+ h+=sec196(`人生相簿（${al.length} 張）`,al.length?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${al.slice(0,12).map(x=>`<div style="border-radius:12px;padding:8px;background:linear-gradient(${x.h>=60?'#fbe9c8,#f7d6c0':x.h>=35?'#e2ecf3,#d6e4ea':'#dcdbe3,#cfd0d9'});border:1px solid #0001"><div style="font-size:12px;opacity:.7">${x.age} 歲・${x.y} 年</div><div style="font-size:14px;line-height:1.4;margin-top:3px">${esc(x.t)}</div></div>`).join('')}</div><button class="btn" data-a="k196:alb:copy" style="margin-top:8px">複製相簿文字</button>`:'<div class="sub">重要時刻（畢業、結婚、升遷、買房……）會自動留下一張。</div>');
+ /* 朋友圈 */
+ const fl=friends196(),mine=netWorth();let rk='';if(fl.length&&fl.some(x=>x.w196!=null)){const w=fl.filter(x=>x.w196!=null),k=w.filter(x=>x.w196>mine).length+1;rk=`<div class="sub">和 ${w.length} 位朋友、同事相比，你的財富排第 ${k}。（朋友的數字是模擬估計）</div>`}
+ h+=sec196(`朋友圈動態（${(S.news196||[]).length} 則）`,rk+(ns.length?ns.map(x=>`<div class="sub"><b>${esc(x.n)}</b>（${x.age} 歲）${x.t}${x.cmp?`<br><i>${x.cmp}</i>`:''}</div>`).join(''):'<div class="sub">交到朋友、同事後，近況會出現在這裡。</div>'));
+ /* 遺憾 */
+ h+=sec196(`人生遺憾（${L.filter(x=>!x.done).length} 件未補）`,L.length?L.map(x=>`<div class="sub"><b>${x.done?'已補上':'遺憾'}</b>　${x.t}</div>${x.done?'':`<button class="btn" data-a="k196:rg:fix:${x.id}">${x.fix}${x.cost?`（NT$${x.cost.toLocaleString()}）`:''}</button>`}`).join(''):'<div class="sub">年紀還輕，目前沒有放不下的事。</div>');
+ /* 寵物 */
+ h+=sec196(`寵物${p?`（${esc(p.n)}）`:''}`,p?`<div class="sub">${p.dead?`${esc(p.n)}已在 ${p.dead} 歲那年離開。`:`${p.t}　${esc(p.n)}　${p.age} 歲　親密度 ${p.bond}`}</div>${p.dead?'':`<button class="btn" data-a="k196:pt:pat">${p.petY===S.age?'今年陪過了':'陪牠玩、餵牠吃好料'}</button>`}`:'<div class="sub">還沒有寵物。小時候家人會問你，長大後也可能遇到流浪的小傢伙。</div>');
+ /* 家族 */
+ h+=sec196(`家族傳承（名聲 ${Math.max(f.rep,repNow196())}）`,`<div class="sub">名聲：${Math.max(f.rep,repNow196())}。每 NT$500 萬淨資產、每 8 個成就、政治聲望都會累積。傳給下一代時，每點名聲換 NT$2 萬起始存款（最多 60 萬）。</div><div class="sub"><b>傳家物</b>：${f.heir.length?f.heir.map(i=>{const x=HR196.find(z=>z[0]===i);return `${x[1]}（${x[2]}）`}).join('、'):'還沒有，整理老東西時可能發現。'}</div><div class="sub"><b>家訓</b>（下一代開始時生效）</div>${MO196.map((m,i)=>`<button class="btn${f.motto===i?' p':''}" data-a="k196:fm:m:${i}">${m[0]}<small>${m[1]}</small></button>`).join('')}`);
+ /* 結局 */
+ let c=0;try{c=lsGet('lifesim_end196',[]).length}catch(e){}
+ h+=sec196(`結局劇本（已收集 ${c}/${EN196.length}）`,`<div class="sub">每一局結束時，你的人生會被定調成一種劇本：</div>${EN196.map(x=>`<div class="sub"><b>${x[0]}</b>　${x[1]}</div>`).join('')}`);
+ /* 難度 */
+ const d=dfi196();
+ h+=sec196(`難度：${DF196[d][0]}`,`${DF196.map((x,i)=>`<button class="btn${d===i?' p':''}" data-a="k196:df:${i}">${x[0]}<small>${x[1]}</small></button>`).join('')}<div class="sub">難度影響之後每一年的健康、快樂、壓力變化；不影響金錢。</div>`);
+ return h}
+const _lf196=lifeHTML;lifeHTML=function(){let h=_lf196.apply(this,arguments);try{h+=`<h3 style="margin-top:18px">更多人生</h3>`+views196()}catch(e){}return h};
+const _hd196=handle;handle=function(a){
+ if(typeof a==='string'&&S&&/^k196:/.test(a)){const p=a.split(':').slice(1);
+  const done=m=>{if(m)view.msg=m;try{save&&save()}catch(e){}render();try{showSheet(view.tab,view.sub)}catch(e){}};
+  if(p[0]==='dy'){const el=document.getElementById('dy196'),v=el?el.value.trim().slice(0,40):'';if(v){S.diary196=S.diary196||{};S.diary196[S.age]=v;done(G('日記寫好了。'))}else done(N('還沒有寫任何字。'));return}
+  if(p[0]==='alb'){const t=(S.alb196||[]).map(x=>`${x.age} 歲（${x.y}）${x.t}`).join('\n');try{navigator.clipboard.writeText(`${S.name} 的人生相簿\n${t}`);done(G('已複製。'))}catch(e){done(N('這個瀏覽器無法複製。'))}return}
+  if(p[0]==='rg'){done(fixReg196(p[2]));return}
+  if(p[0]==='pt'){const q=S.pet196;if(q&&!q.dead&&q.petY!==S.age){q.petY=S.age;q.bond=cl(q.bond+6);chg('happy',2);chg('stress',-2);S.money-=Math.min(S.money,500);done(G(`${q.n}開心地蹭著你。`))}else done(N('今年已經陪過了。'));return}
+  if(p[0]==='fm'){fam196().motto=+p[2];done(G(`家訓定為「${MO196[+p[2]][0]}」。`));return}
+  if(p[0]==='df'){const k=+p[1];lsSet(PREFK,Object.assign({},lsGet(PREFK,{}),{df:k}));done(G(`難度改為「${DF196[k][0]}」。`));return}}
+ return _hd196.apply(this,arguments)};
+/* 起始畫面：難度選擇 */
+const _ex196=extras177;extras177=function(){_ex196.apply(this,arguments);try{const x=$('x177');if(!x||$('df196'))return;const d=dfi196(),w=document.createElement('div');w.id='df196';w.style.cssText='margin:8px 0';
+ w.innerHTML=`<div class="sub" style="margin:4px 0">難度</div><div class="seg">${DF196.map((q,i)=>`<button class="${d===i?'on':''}" data-df="${i}">${q[0]}</button>`).join('')}</div><div class="sub" id="dfd196">${DF196[d][1]}</div>`;
+ x.insertBefore(w,x.firstChild);w.querySelectorAll('button').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const k=+b.dataset.df;lsSet(PREFK,Object.assign({},lsGet(PREFK,{}),{df:k}));w.querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b));$('dfd196').textContent=DF196[k][1]})}catch(e){}};
 
 </script>
 </body>
