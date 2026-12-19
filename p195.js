@@ -10,15 +10,17 @@ const ITEM195=[
  /*3 壯年*/['<svg viewBox="0 0 40 40"><rect x="7" y="14" width="26" height="18" fill="#d9c3a5"/><path d="M4 14l16-10 16 10z" fill="#7d6b8f"/><rect x="17" y="21" width="6" height="11" fill="#6b4f3a"/></svg>','<svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="11" fill="#6fa57a"/><rect x="18" y="22" width="4" height="12" fill="#8a6a4a"/></svg>'],
  /*4 長者*/['<svg viewBox="0 0 40 40"><rect x="6" y="20" width="28" height="4" rx="2" fill="#a98467"/><rect x="9" y="24" width="3" height="8" fill="#6b4f3a"/><rect x="28" y="24" width="3" height="8" fill="#6b4f3a"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 30c-2-8-10-8-12-16 6 0 10 4 12 8 2-4 6-8 12-8-2 8-10 8-12 16z" fill="#e9a8b4"/></svg>']];
 function build195(st){const a=ITEM195[st];const row=(n,off)=>Array.from({length:n},(_,i)=>`<b style="left:${(i*(100/n)+off)}%">${a[(i+off|0)%2]}</b>`).join('');return row(6,3)+row(6,3)}
-function body195(){try{const a=avSelf(),g=a.g,age=S.age,sc=age<3?.7:age<7?.78:age<13?.88:age<19?.95:1;
- const head=avSVG(a,60).replace(/<circle cx="50" cy="50" r="49"[^>]*\/>/,'').replace(/width="60" height="60"/,'x="0" y="-4" width="60" height="60"');
- const o=a.o||{},outf=avOutfit({job:a.job,age,sx:a.sx,o}),sk=avSkinCol(g.sk,g.ut),pant=age<19?'#5b6b8c':'#3f4a5e';
- return `<svg viewBox="0 0 60 104" width="${Math.round(60*sc)}" height="${Math.round(104*sc)}" class="bd195">
- <g class="lg195 l"><rect x="19" y="64" width="9" height="32" rx="4" fill="${pant}"/><rect x="17" y="92" width="14" height="7" rx="3.5" fill="#33291f"/></g>
- <g class="lg195 r"><rect x="32" y="64" width="9" height="32" rx="4" fill="${pant}"/><rect x="30" y="92" width="14" height="7" rx="3.5" fill="#33291f"/></g>
- <g class="am195 l"><rect x="6" y="46" width="8" height="26" rx="4" fill="${sk}"/></g>
- <g class="am195 r"><rect x="46" y="46" width="8" height="26" rx="4" fill="${sk}"/></g>
- <rect x="12" y="44" width="36" height="26" rx="9" fill="${outf.col}"/>${head}</svg>`}catch(e){return '<span style="font-size:48px">'+avatar()+'</span>'}}
+function body195(){try{const a=avSelf(),g=a.g,age=S.age,o=a.o||{},f=a.sx==='女',bd=(o.build||0);
+ const L=age<3?.55:age<7?.68:age<13?.82:age<19?.95:age>=70?.96:1,H=age<3?1.3:age<7?1.2:age<13?1.1:1,T=age<13?.88:1;
+ const sh=(f?13:15.5)+bd*3+(g.bm-.5)*3,wa=(f?9.5:11.5)+bd*3.5+(g.bm-.5)*3,hp=(f?14.5:13)+bd*3+(g.bm-.5)*3;
+ const hy=Math.round(46+26*T),th=24*L,sn=24*L,ar=18*(L*.5+.5),fa=17*(L*.5+.5),hh=Math.round(60*H),H0=hy+th+sn+8;
+ const head=avSVG(a,hh).replace(/<circle cx="50" cy="50" r="49"[^>]*\/>/,'').replace(new RegExp('width="'+hh+'" height="'+hh+'"'),`x="${40-hh/2}" y="${Math.round(-4*H)}" width="${hh}" height="${hh}"`);
+ const outf=avOutfit({job:a.job,age,sx:a.sx,o}),sk=avSkinCol(g.sk,g.ut),pant=age<19?'#5b6b8c':f&&outf.mode!=='formal'?'#4b5a78':'#3f4a5e',sy=Math.round(48*Math.min(1,T+.1));
+ const leg=(x,s)=>`<g class="lg195 ${s}" style="transform-origin:${x}px ${hy}px"><rect x="${x-5}" y="${hy-2}" width="10" height="${th+3}" rx="5" fill="${pant}"/><g class="sn195 ${s}" style="transform-origin:${x}px ${hy+th}px"><rect x="${x-4.5}" y="${hy+th-2}" width="9" height="${sn}" rx="4.5" fill="${pant}"/><ellipse cx="${x+(s==='l'?-1:1)}" cy="${hy+th+sn+1}" rx="7" ry="3.8" fill="#33291f"/></g></g>`;
+ const arm=(x,s)=>`<g class="am195 ${s}" style="transform-origin:${x}px ${sy}px"><rect x="${x-4}" y="${sy-3}" width="8" height="${ar+3}" rx="4" fill="${outf.mode==='formal'||outf.mode==='uniform'?outf.col:sk}"/><g class="fa195 ${s}" style="transform-origin:${x}px ${sy+ar}px"><rect x="${x-3.6}" y="${sy+ar-2}" width="7.2" height="${fa}" rx="3.6" fill="${sk}"/><circle cx="${x}" cy="${sy+ar+fa}" r="4.2" fill="${sk}"/></g></g>`;
+ const tor=`<path d="M${40-sh} ${sy-2} Q40 ${sy-8} ${40+sh} ${sy-2} L${40+wa+1} ${hy-12} Q${40+hp} ${hy-4} ${40+hp} ${hy+4} L${40-hp} ${hy+4} Q${40-hp} ${hy-4} ${40-wa-1} ${hy-12}Z" fill="${outf.col}"/><rect x="${40-hp}" y="${hy-2}" width="${hp*2}" height="5" rx="2" fill="#0002"/>`;
+ return `<svg viewBox="0 0 80 ${H0}" width="${Math.round(80*.95)}" height="${Math.round(H0*.95)}" class="bd195${age>=70?' old':''}">
+ ${leg(40-hp*.45,'l')}${leg(40+hp*.45,'r')}<g class="up195" style="transform-origin:40px ${hy}px">${arm(40-sh-1.5,'l')}${arm(40+sh+1.5,'r')}${tor}${head}</g></svg>`}catch(e){return '<span style="font-size:48px">'+avatar()+'</span>'}}
 const PV195={
  desk:'<svg class="pr195 desk" viewBox="0 0 120 44"><rect x="4" y="0" width="112" height="7" rx="3" fill="#b98b5e"/><rect x="10" y="7" width="6" height="37" fill="#8f6a45"/><rect x="104" y="7" width="6" height="37" fill="#8f6a45"/><rect x="4" y="7" width="112" height="14" fill="#d5ae82"/></svg>',
  book:'<svg class="pr195 book" viewBox="0 0 40 14"><path d="M2 12L20 4l18 8V8L20 0 2 8z" fill="#fff" stroke="#999" stroke-width=".8"/><path d="M20 4v8" stroke="#999" stroke-width=".8"/></svg>',
@@ -79,7 +81,7 @@ setInterval(()=>{try{const e=document.getElementById('scene195');if(e&&S&&!S.dea
 const _ss195=showStart;showStart=function(){const r=_ss195.apply(this,arguments);try{const e=document.getElementById('scene195');if(e)e.style.display='none'}catch(x){}return r};
 const _rd195b=render;render=function(){const r=_rd195b.apply(this,arguments);try{const e=document.getElementById('scene195');if(e&&S)e.style.display=''}catch(x){}return r};
 try{const st=document.createElement('style');st.textContent=`
-#scene195{position:relative;flex:none;height:clamp(150px,21dvh,190px);margin:0 12px 34px;border-radius:18px;overflow:hidden;background:linear-gradient(#cfe6f2,#eef6ea);border:1px solid var(--line,#0001);--g:#b9d9a4}
+#scene195{position:relative;flex:none;height:clamp(165px,23dvh,200px);margin:0 12px 34px;border-radius:18px;overflow:hidden;background:linear-gradient(#cfe6f2,#eef6ea);border:1px solid var(--line,#0001);--g:#b9d9a4}
 #scene195.s2{background:linear-gradient(#bcd7ee,#eaf1e6)}#scene195.s3{background:linear-gradient(#e7d9bd,#f2ecdc);--g:#c8d3a0}#scene195.s4{background:linear-gradient(#f3d9c4,#f6ecdc);--g:#cdd6a8}
 #scene195.tired{filter:saturate(.7)}#scene195.sad{filter:grayscale(.45)}#scene195.dead{filter:grayscale(1) brightness(.92)}
 @media (prefers-color-scheme:dark){#scene195{background:linear-gradient(#233046,#2c3a33);--g:#3b5340}}
@@ -88,22 +90,28 @@ try{const st=document.createElement('style');st.textContent=`
 .gd195{position:absolute;left:0;right:0;bottom:0;height:26%;background:var(--g);border-top:2px solid #0000001a}
 .near195{position:absolute;left:0;right:0;bottom:22%;height:46%;width:200%;animation:scroll195 24s linear infinite;animation-play-state:paused}#scene195.scroll .near195{animation-play-state:running}
 .near195 b{position:absolute;bottom:0;width:calc(100%/12*.9);max-width:46px;height:100%}.near195 svg{width:100%;height:100%}
-.who195{position:absolute;left:50%;bottom:15%;width:140px;margin-left:-70px;height:110px;transform-origin:50% 100%}
+.who195{position:absolute;left:50%;bottom:15%;width:140px;margin-left:-70px;height:120px;transform-origin:50% 100%}
 .fig195{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;transform-origin:50% 100%}.fig195 svg{display:block;overflow:visible}
 .props195{position:absolute;inset:0;pointer-events:none}.pr195{position:absolute;display:block}
 .sh195{position:absolute;left:40px;right:40px;bottom:-4px;height:7px;border-radius:50%;background:#0002}
-.cap195{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:12px;padding:2px 9px;border-radius:99px;background:#ffffffb8;color:#456;opacity:0;white-space:nowrap}.cap195.show{animation:cap195 2.8s ease-out}
-@keyframes cap195{0%{opacity:0;transform:translate(-50%,6px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.cap195{position:absolute;left:10px;top:8px;font-size:12px;padding:2px 9px;border-radius:99px;background:#ffffffb8;color:#456;opacity:0;white-space:nowrap}.cap195.show{animation:cap195 2.8s ease-out}
+@keyframes cap195{0%{opacity:0;transform:translateY(6px)}12%,80%{opacity:1;transform:none}100%{opacity:0}}
 .fx195 span{position:absolute;bottom:52%;font-size:16px;font-weight:700;color:#e9a63a;opacity:0;animation:fx195 1.2s ease-out forwards;pointer-events:none}
 .who195.jump195{animation:jump195 .55s cubic-bezier(.2,.9,.3,1.1)}.who195.hit195{animation:hit195 .5s ease-out}.who195.hop195{animation:hop195 .6s ease-out}
-.bd195 .lg195,.bd195 .am195{transform-box:fill-box;transform-origin:50% 8%}
+.bd195 g{transform-box:view-box}.fa195.l{transform:rotate(-7deg)}.fa195.r{transform:rotate(7deg)}
 /* 預設站姿：呼吸 */
 .fig195{animation:breath195 3s ease-in-out infinite}
 @keyframes breath195{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015)}}
 @keyframes sw195{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}}
 @keyframes bob195{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-/* 走路 */
-.pose-walk .lg195.l,.pose-walk .am195.r{animation:sw195 .7s ease-in-out infinite}.pose-walk .lg195.r,.pose-walk .am195.l{animation:sw195 .7s ease-in-out infinite reverse}.pose-walk .fig195{animation:bob195 .35s ease-in-out infinite}
+/* 走路：面向前方的步行，抬腳、擺臂、重心左右移 */
+.pose-walk .lg195.l{animation:stL195 .8s ease-in-out infinite}.pose-walk .lg195.r{animation:stL195 .8s ease-in-out infinite -.4s}
+.pose-walk .am195.l{animation:amL195 .8s ease-in-out infinite -.4s}.pose-walk .am195.r{animation:amL195 .8s ease-in-out infinite}
+.pose-walk .up195{animation:swy195 .8s ease-in-out infinite}.pose-walk .fig195{animation:bob195 .4s ease-in-out infinite}.pose-walk .fa195{animation:fw195 .8s ease-in-out infinite}
+@keyframes stL195{0%,100%{transform:translateY(0) scaleY(1)}25%{transform:translateY(-6px) scaleY(.92) rotate(-2deg)}50%{transform:translateY(0)}}
+@keyframes amL195{0%,100%{transform:rotate(7deg) scaleY(1)}50%{transform:rotate(-5deg) scaleY(.93)}}
+@keyframes fw195{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-4deg)}}
+@keyframes swy195{0%,100%{transform:translateX(-1.6px) rotate(-1.2deg)}50%{transform:translateX(1.6px) rotate(1.2deg)}}
 /* 書桌類：桌子遮住下半身 */
 .pose-study .pr195.desk,.pose-work .pr195.desk,.pose-eat .pr195.desk{left:10px;bottom:0;width:120px;height:44px}
 .pose-study .pr195.book{left:50px;bottom:38px;width:40px}.pose-work .pr195.lap{left:48px;bottom:40px;width:44px}.pose-eat .pr195.bowl{left:55px;bottom:42px;width:30px}
@@ -139,6 +147,14 @@ try{const st=document.createElement('style');st.textContent=`
 /* 釣魚 */
 .pose-fish .pr195.rod{left:70px;bottom:20px;width:90px}.pose-fish .pr195.water{left:92px;bottom:-2px;width:80px}.pose-fish .am195.r{transform:rotate(70deg);animation:fi195 3s ease-in-out infinite}.pose-fish .am195.l{transform:rotate(30deg)}.pose-fish .bob{animation:bobw195 1.8s ease-in-out infinite}
 @keyframes fi195{0%,100%{transform:rotate(66deg)}50%{transform:rotate(80deg)}}@keyframes bobw195{50%{transform:translateY(4px)}}
+
+.pose-eat .fa195.r,.pose-tea .fa195.r{animation:fE195 2.2s ease-in-out infinite}@keyframes fE195{0%,45%,100%{transform:rotate(20deg)}60%,80%{transform:rotate(60deg)}}
+.pose-phone .fa195.r{transform:rotate(55deg)}.pose-read .fa195.r{transform:rotate(60deg)}.pose-read .fa195.l{transform:rotate(-60deg)}
+.pose-study .fa195.l{transform:rotate(-40deg)}.pose-study .fa195.r{transform:rotate(40deg)}.pose-work .fa195.l{transform:rotate(-45deg)}.pose-work .fa195.r{transform:rotate(45deg)}
+.pose-wave .fa195.r{animation:fwv195 .7s ease-in-out infinite}@keyframes fwv195{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(20deg)}}
+.pose-fish .fa195.r{transform:rotate(30deg)}.pose-play .fa195,.pose-jack .fa195,.pose-dance .fa195{transform:rotate(0)}
+.pose-taichi .fa195.r{transform:rotate(-15deg)}.pose-taichi .fa195.l{transform:rotate(15deg)}
+.pose-sleep .fa195,.pose-sleep .sn195{transform:none}
 /* 太極、坐椅 */
 .pose-taichi .fig195{animation:tc195 4s ease-in-out infinite}.pose-taichi .am195.r{animation:tcR195 4s ease-in-out infinite}.pose-taichi .am195.l{animation:tcL195 4s ease-in-out infinite}.pose-taichi .lg195.l{transform:rotate(8deg)}.pose-taichi .lg195.r{transform:rotate(-8deg)}
 @keyframes tc195{0%,100%{transform:translateX(-5px) scaleY(.97)}50%{transform:translateX(5px) scaleY(.97)}}@keyframes tcR195{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(-95deg)}}@keyframes tcL195{0%,100%{transform:rotate(95deg)}50%{transform:rotate(20deg)}}
