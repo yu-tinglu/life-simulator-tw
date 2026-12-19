@@ -14260,7 +14260,7 @@ for(const e of E){
  e.run=function(){const r=r0.apply(this,arguments);try{if(r&&r.t&&!r.t.includes('（')&&!/^今年|^前陣子|^某個|^年底|^一個深夜|^這幾個月|^最近/.test(r.t)){const p=pick(TPRE);r.t=p+r.t+(chance(.6)?pick(sf):'')}}catch(e){}return r};
 }
 /* ---- p147：版本編號（設定頁與標題畫面顯示；更新後第一次開啟會提示） ---- */
-const APPV=165,APPD='2026-12-19',APPN="主畫面常駐動畫小人：會走路、風景隨人生階段變化、遇到好壞事會有反應";
+const APPV=166,APPD='2026-12-19',APPN="主畫面常駐動畫小人：會走路、風景隨人生階段變化、遇到好壞事會有反應";
 const verStr=n=>'v'+(n/100).toFixed(2);
 const verTxt=()=>`版本 ${verStr(APPV)}`;
 const _sh147=setHTML;
@@ -17080,7 +17080,7 @@ try{const st=document.createElement('style');st.textContent=`
 /* ===== p195：主畫面常駐動畫小人（會走路、隨年齡換風景、對事件有反應） ===== */
 const SC195={key:null,age:null,n:0,bad:0};
 function sceneEl195(){let e=document.getElementById('scene195');if(e)return e;const f=document.getElementById('feed');if(!f||!f.parentNode)return null;
- e=document.createElement('div');e.id='scene195';e.innerHTML='<div class="sky195"><i class="cl195 c1"></i><i class="cl195 c2"></i><i class="sun195"></i></div><div class="far195"></div><div class="near195"></div><div class="gd195"></div><div class="who195"><div class="fig195"></div><div class="sh195"></div></div><div class="fx195"></div>';
+ e=document.createElement('div');e.id='scene195';e.innerHTML='<div class="sky195"><i class="cl195 c1"></i><i class="cl195 c2"></i><i class="sun195"></i></div><div class="far195"></div><div class="near195"></div><div class="gd195"></div><div class="who195"><div class="fig195"></div><div class="props195"></div><div class="sh195"></div></div><div class="cap195"></div><div class="fx195"></div>';
  f.parentNode.insertBefore(e,f.nextSibling);return e}
 const ITEM195=[
  /*0 嬰幼兒*/['<svg viewBox="0 0 40 40"><rect x="6" y="22" width="28" height="10" rx="4" fill="#e9b872"/><circle cx="14" cy="18" r="6" fill="#e58a8a"/><circle cx="26" cy="16" r="5" fill="#8ab6e5"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 4l5 14h-10z" fill="#9bc79c"/><rect x="18" y="18" width="4" height="14" fill="#a98467"/></svg>'],
@@ -17089,49 +17089,140 @@ const ITEM195=[
  /*3 壯年*/['<svg viewBox="0 0 40 40"><rect x="7" y="14" width="26" height="18" fill="#d9c3a5"/><path d="M4 14l16-10 16 10z" fill="#7d6b8f"/><rect x="17" y="21" width="6" height="11" fill="#6b4f3a"/></svg>','<svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="11" fill="#6fa57a"/><rect x="18" y="22" width="4" height="12" fill="#8a6a4a"/></svg>'],
  /*4 長者*/['<svg viewBox="0 0 40 40"><rect x="6" y="20" width="28" height="4" rx="2" fill="#a98467"/><rect x="9" y="24" width="3" height="8" fill="#6b4f3a"/><rect x="28" y="24" width="3" height="8" fill="#6b4f3a"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 30c-2-8-10-8-12-16 6 0 10 4 12 8 2-4 6-8 12-8-2 8-10 8-12 16z" fill="#e9a8b4"/></svg>']];
 function build195(st){const a=ITEM195[st];const row=(n,off)=>Array.from({length:n},(_,i)=>`<b style="left:${(i*(100/n)+off)}%">${a[(i+off|0)%2]}</b>`).join('');return row(6,3)+row(6,3)}
-function body195(){try{const a=avSelf(),g=a.g,age=S.age,sc=age<3?.5:age<7?.62:age<13?.78:age<19?.92:1;
+function body195(){try{const a=avSelf(),g=a.g,age=S.age,sc=age<3?.7:age<7?.78:age<13?.88:age<19?.95:1;
  const head=avSVG(a,60).replace(/<circle cx="50" cy="50" r="49"[^>]*\/>/,'').replace(/width="60" height="60"/,'x="0" y="-4" width="60" height="60"');
- const o=a.o||{},outf=avOutfit({job:a.job,age,sx:a.sx,o}),sk=avSkinCol(g.sk,g.ut),pant=age<19?'#5b6b8c':'#3f4a5e',old=age>=65;
- return `<svg viewBox="0 0 60 104" width="${Math.round(60*sc)}" height="${Math.round(104*sc)}" class="bd195${old?' old':''}">
+ const o=a.o||{},outf=avOutfit({job:a.job,age,sx:a.sx,o}),sk=avSkinCol(g.sk,g.ut),pant=age<19?'#5b6b8c':'#3f4a5e';
+ return `<svg viewBox="0 0 60 104" width="${Math.round(60*sc)}" height="${Math.round(104*sc)}" class="bd195">
  <g class="lg195 l"><rect x="19" y="64" width="9" height="32" rx="4" fill="${pant}"/><rect x="17" y="92" width="14" height="7" rx="3.5" fill="#33291f"/></g>
  <g class="lg195 r"><rect x="32" y="64" width="9" height="32" rx="4" fill="${pant}"/><rect x="30" y="92" width="14" height="7" rx="3.5" fill="#33291f"/></g>
  <g class="am195 l"><rect x="6" y="46" width="8" height="26" rx="4" fill="${sk}"/></g>
  <g class="am195 r"><rect x="46" y="46" width="8" height="26" rx="4" fill="${sk}"/></g>
- <rect x="12" y="44" width="36" height="26" rx="9" fill="${outf.col}"/>
- ${old?'<rect x="52" y="52" width="2.5" height="46" rx="1" fill="#7a5a3a"/>':''}
- ${head}</svg>`}catch(e){return '<span style="font-size:48px">'+avatar()+'</span>'}}
+ <rect x="12" y="44" width="36" height="26" rx="9" fill="${outf.col}"/>${head}</svg>`}catch(e){return '<span style="font-size:48px">'+avatar()+'</span>'}}
+const PV195={
+ desk:'<svg class="pr195 desk" viewBox="0 0 120 44"><rect x="4" y="0" width="112" height="7" rx="3" fill="#b98b5e"/><rect x="10" y="7" width="6" height="37" fill="#8f6a45"/><rect x="104" y="7" width="6" height="37" fill="#8f6a45"/><rect x="4" y="7" width="112" height="14" fill="#d5ae82"/></svg>',
+ book:'<svg class="pr195 book" viewBox="0 0 40 14"><path d="M2 12L20 4l18 8V8L20 0 2 8z" fill="#fff" stroke="#999" stroke-width=".8"/><path d="M20 4v8" stroke="#999" stroke-width=".8"/></svg>',
+ lap:'<svg class="pr195 lap" viewBox="0 0 44 30"><rect x="6" y="0" width="32" height="22" rx="3" fill="#6e7681"/><rect x="9" y="3" width="26" height="16" rx="1" fill="#9fd0f5" class="scr"/><rect x="0" y="22" width="44" height="5" rx="2" fill="#8b929b"/></svg>',
+ bowl:'<svg class="pr195 bowl" viewBox="0 0 30 16"><path d="M2 2h26c0 8-6 13-13 13S2 10 2 2z" fill="#e8dccb" stroke="#b9a68b"/><ellipse cx="15" cy="2" rx="12" ry="2.5" fill="#d9a15a"/></svg>',
+ cup:'<svg class="pr195 cup" viewBox="0 0 20 30"><path d="M5 12h10v10a5 5 0 0 1-10 0z" fill="#fff" stroke="#b9a68b"/><path d="M15 14h2a3 3 0 0 1 0 6h-2" fill="none" stroke="#b9a68b"/><path class="stm" d="M8 9q-2-3 0-5M12 9q-2-3 0-5" fill="none" stroke="#bbb" stroke-linecap="round"/></svg>',
+ phone:'<svg class="pr195 phone" viewBox="0 0 12 20"><rect x="1" y="1" width="10" height="18" rx="2" fill="#2f3640"/><rect x="2.5" y="3" width="7" height="12" fill="#8ed0ff" class="scr"/></svg>',
+ bed:'<svg class="pr195 bed" viewBox="0 0 150 40"><rect x="0" y="14" width="150" height="14" rx="5" fill="#9a7bb5"/><rect x="0" y="26" width="7" height="14" fill="#6c5280"/><rect x="143" y="26" width="7" height="14" fill="#6c5280"/><rect x="6" y="6" width="26" height="11" rx="5" fill="#f4efe6"/></svg>',
+ blank:'<svg class="pr195 blank" viewBox="0 0 100 30"><path d="M0 8Q50-2 100 8v20H0z" fill="#d9738a"/></svg>',
+ ball:'<svg class="pr195 ball" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#e5645b"/><path d="M1 10h18M10 1v18" stroke="#fff8" /></svg>',
+ rod:'<svg class="pr195 rod" viewBox="0 0 90 70"><path d="M2 64L70 4" stroke="#7a5a3a" stroke-width="2.2" fill="none"/><path d="M70 4V52" stroke="#555" stroke-width=".8"/><circle class="bob" cx="70" cy="52" r="3" fill="#e5645b"/></svg>',
+ water:'<svg class="pr195 water" viewBox="0 0 80 14"><path d="M0 4q10-5 20 0t20 0 20 0 20 0v10H0z" fill="#7cb7e0"/></svg>',
+ chair:'<svg class="pr195 chair" viewBox="0 0 80 50"><rect x="10" y="18" width="46" height="8" rx="3" fill="#a9785a"/><rect x="8" y="0" width="7" height="30" rx="3" fill="#a9785a"/><rect x="12" y="26" width="5" height="22" fill="#7d553d"/><rect x="50" y="26" width="5" height="22" fill="#7d553d"/></svg>',
+ zzz:'<div class="pr195 zzz"><span>Z</span><span>z</span><span>z</span></div>'};
+const POSE195={
+ walk:{t:'散步',en:'Taking a walk',p:[],scroll:1},
+ study:{t:'讀書',en:'Studying',p:['desk','book']},
+ work:{t:'工作中',en:'Working',p:['desk','lap']},
+ eat:{t:'吃飯',en:'Having a meal',p:['desk','bowl']},
+ tea:{t:'喝杯茶',en:'Having tea',p:['cup']},
+ phone:{t:'滑手機',en:'Scrolling phone',p:['phone']},
+ read:{t:'看書',en:'Reading',p:['book']},
+ sleep:{t:'睡覺',en:'Sleeping',p:['bed','blank','zzz']},
+ jack:{t:'運動',en:'Working out',p:[]},
+ dance:{t:'跳舞',en:'Dancing',p:[]},
+ wave:{t:'打招呼',en:'Waving hello',p:[]},
+ play:{t:'玩球',en:'Playing ball',p:['ball']},
+ fish:{t:'釣魚',en:'Fishing',p:['rod','water']},
+ taichi:{t:'打太極',en:'Tai chi',p:[]},
+ rock:{t:'坐著休息',en:'Resting',p:['chair']}};
+function pick195(){const a=S.age,L=[];
+ if(S.dead)return 'wave';
+ if(a<3)L.push('play','wave','sleep','play');
+ else if(a<7)L.push('play','play','walk','wave','eat','dance');
+ else if(S.school)L.push('study','study','walk','play','read','eat','jack','phone');
+ else if(a>=65||(S.flags&&S.flags.retired))L.push('taichi','fish','rock','walk','tea','read','eat');
+ else if(S.job)L.push('work','work','tea','walk','phone','jack','eat');
+ else L.push('phone','walk','jack','read','tea','dance','eat');
+ if(S.happy>=80)L.push('dance','wave');if(S.stress>=70)L.push('sleep','tea');if(S.health<35)L.push('rock','sleep');
+ const o=L.filter(x=>x!==SC195.pose);return o[Math.floor(Math.random()*o.length)]||'walk'}
+function setPose195(n){try{const e=sceneEl195();if(!e)return;const w=e.querySelector('.who195'),pd=POSE195[n]||POSE195.walk;SC195.pose=n;
+ w.className='who195 pose-'+n;e.classList.toggle('scroll',!!pd.scroll);
+ const pr=e.querySelector('.props195');pr.innerHTML=pd.p.map(k=>PV195[k]).join('');
+ const cp=e.querySelector('.cap195');const en=(typeof lgOn==='function'&&lgOn());cp.textContent=en?pd.en:pd.t;cp.classList.remove('show');void cp.offsetWidth;cp.classList.add('show')}catch(x){}}
 function setFig195(){try{const e=sceneEl195();if(!e||!S)return;const fg=e.querySelector('.fig195');
  const k=S.name+'|'+S.gen+'|'+S.age+'|'+(S.dead?1:0)+'|'+(S.job?1:0)+'|'+S.happy%2;
  if(SC195.fk!==k){SC195.fk=k;fg.innerHTML=body195()}
  const st=stageOf(S.age);if(SC195.st!==st){SC195.st=st;e.querySelector('.near195').innerHTML=build195(st);e.querySelector('.far195').innerHTML=''}
- e.className='s'+st+(S.dead?' dead':'')+(S.stress>=70?' tired':'')+(S.happy<=25?' sad':'')+(S.happy>=80?' glad':'')}catch(x){}}
-function react195(c){try{const e=sceneEl195();if(!e)return;const w=e.querySelector('.who195'),fx=e.querySelector('.fx195');w.classList.remove('jump195','hit195','hop195');void w.offsetWidth;w.classList.add(c);
+ if(!SC195.pose)setPose195(pick195());e.className=(e.classList.contains('scroll')?'scroll ':'')+'s'+st+(S.dead?' dead':'')+(S.stress>=70?' tired':'')+(S.happy<=25?' sad':'')+(S.happy>=80?' glad':'')}catch(x){}}
+function react195(c){try{const e=sceneEl195();if(!e)return;const w=e.querySelector('.who195'),fx=e.querySelector('.fx195');w.classList.remove('jump195','hit195','hop195');void w.offsetWidth;w.classList.add(c);setTimeout(()=>w.classList.remove(c),700);
  const t={jump195:['★','♪'],hit195:['…','!'],hop195:['♥','✦']}[c]||['✦'];for(let i=0;i<3;i++){const s=document.createElement('span');s.textContent=t[i%t.length];s.style.left=(42+i*8)+'%';s.style.animationDelay=(i*90)+'ms';fx.appendChild(s);setTimeout(()=>s.remove(),1300)}}catch(x){}}
 const _rd195=render;render=function(){const pre=(()=>{try{return S&&!S.dead?{age:S.age,ln:S.log.reduce((n,y)=>n+y.lines.length,0),bad:S.log.reduce((n,y)=>n+y.lines.filter(l=>l.c==='bad').length,0),good:S.log.reduce((n,y)=>n+y.lines.filter(l=>l.c==='good').length,0)}:null}catch(e){return null}})();
  const r=_rd195.apply(this,arguments);try{if(!S)return r;sceneEl195();setFig195();
  const nb=S.log.reduce((n,y)=>n+y.lines.filter(l=>l.c==='bad').length,0),ng=S.log.reduce((n,y)=>n+y.lines.filter(l=>l.c==='good').length,0),key=S.name+'|'+S.gen;
  if(SC195.key!==key){SC195.key=key;SC195.age=S.age;SC195.bad=nb;SC195.good=ng}
  else{if(nb>SC195.bad)react195('hit195');else if(ng>SC195.good)react195('hop195');else if(S.age>SC195.age)react195('jump195');SC195.age=S.age;SC195.bad=nb;SC195.good=ng}}catch(x){}return r};
+setInterval(()=>{try{const e=document.getElementById('scene195');if(e&&S&&!S.dead&&e.style.display!=='none'&&!document.hidden)setPose195(pick195())}catch(x){}},7000);
 const _ss195=showStart;showStart=function(){const r=_ss195.apply(this,arguments);try{const e=document.getElementById('scene195');if(e)e.style.display='none'}catch(x){}return r};
 const _rd195b=render;render=function(){const r=_rd195b.apply(this,arguments);try{const e=document.getElementById('scene195');if(e&&S)e.style.display=''}catch(x){}return r};
 try{const st=document.createElement('style');st.textContent=`
-#scene195{position:relative;flex:none;height:clamp(130px,19dvh,170px);margin:0 12px 34px;border-radius:18px;overflow:hidden;background:linear-gradient(#cfe6f2,#eef6ea);border:1px solid var(--line,#0001);--g:#b9d9a4}
+#scene195{position:relative;flex:none;height:clamp(150px,21dvh,190px);margin:0 12px 34px;border-radius:18px;overflow:hidden;background:linear-gradient(#cfe6f2,#eef6ea);border:1px solid var(--line,#0001);--g:#b9d9a4}
 #scene195.s2{background:linear-gradient(#bcd7ee,#eaf1e6)}#scene195.s3{background:linear-gradient(#e7d9bd,#f2ecdc);--g:#c8d3a0}#scene195.s4{background:linear-gradient(#f3d9c4,#f6ecdc);--g:#cdd6a8}
 #scene195.tired{filter:saturate(.7)}#scene195.sad{filter:grayscale(.45)}#scene195.dead{filter:grayscale(1) brightness(.92)}
 @media (prefers-color-scheme:dark){#scene195{background:linear-gradient(#233046,#2c3a33);--g:#3b5340}}
 .sky195{position:absolute;inset:0}.sun195{position:absolute;right:14%;top:12%;width:22px;height:22px;border-radius:50%;background:#ffd86b;box-shadow:0 0 18px #ffd86b99;animation:sun195 6s ease-in-out infinite}
 .cl195{position:absolute;height:12px;width:44px;border-radius:12px;background:#fff9;top:16%;left:-60px;animation:cloud195 26s linear infinite}.cl195.c2{top:36%;width:30px;height:9px;animation-duration:38s;animation-delay:-14s}.cl195.c1{animation-delay:-6s}
 .gd195{position:absolute;left:0;right:0;bottom:0;height:26%;background:var(--g);border-top:2px solid #0000001a}
-.near195{position:absolute;left:0;right:0;bottom:22%;height:46%;width:200%;animation:scroll195 24s linear infinite}
+.near195{position:absolute;left:0;right:0;bottom:22%;height:46%;width:200%;animation:scroll195 24s linear infinite;animation-play-state:paused}#scene195.scroll .near195{animation-play-state:running}
 .near195 b{position:absolute;bottom:0;width:calc(100%/12*.9);max-width:46px;height:100%}.near195 svg{width:100%;height:100%}
-.who195{position:absolute;left:50%;bottom:15%;width:68px;margin-left:-34px;transform-origin:50% 100%}
-.fig195{animation:walk195 .62s ease-in-out infinite;transform-origin:50% 100%}.fig195 svg{display:block;margin:0 auto;overflow:visible}.bd195 .lg195,.bd195 .am195{transform-box:fill-box;transform-origin:50% 8%}.lg195.l{animation:lgA195 .62s ease-in-out infinite}.lg195.r{animation:lgA195 .62s ease-in-out infinite reverse}.am195.l{animation:lgA195 .62s ease-in-out infinite reverse}.am195.r{animation:lgA195 .62s ease-in-out infinite}.bd195.old .lg195,.bd195.old .am195{animation-duration:1.1s}@keyframes lgA195{0%,100%{transform:rotate(-26deg)}50%{transform:rotate(26deg)}}
-.sh195{position:absolute;left:12px;right:12px;bottom:-4px;height:7px;border-radius:50%;background:#0002;animation:shad195 .62s ease-in-out infinite}
+.who195{position:absolute;left:50%;bottom:15%;width:140px;margin-left:-70px;height:110px;transform-origin:50% 100%}
+.fig195{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;transform-origin:50% 100%}.fig195 svg{display:block;overflow:visible}
+.props195{position:absolute;inset:0;pointer-events:none}.pr195{position:absolute;display:block}
+.sh195{position:absolute;left:40px;right:40px;bottom:-4px;height:7px;border-radius:50%;background:#0002}
+.cap195{position:absolute;left:50%;top:8px;transform:translateX(-50%);font-size:12px;padding:2px 9px;border-radius:99px;background:#ffffffb8;color:#456;opacity:0;white-space:nowrap}.cap195.show{animation:cap195 2.8s ease-out}
+@keyframes cap195{0%{opacity:0;transform:translate(-50%,6px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 .fx195 span{position:absolute;bottom:52%;font-size:16px;font-weight:700;color:#e9a63a;opacity:0;animation:fx195 1.2s ease-out forwards;pointer-events:none}
 .who195.jump195{animation:jump195 .55s cubic-bezier(.2,.9,.3,1.1)}.who195.hit195{animation:hit195 .5s ease-out}.who195.hop195{animation:hop195 .6s ease-out}
-#scene195.sad .lg195,#scene195.tired .lg195,#scene195.sad .am195,#scene195.tired .am195{animation-duration:1.1s}#scene195.glad .lg195,#scene195.glad .am195{animation-duration:.45s}
-#scene195.dead .fig195,#scene195.dead .lg195,#scene195.dead .am195,#scene195.dead .near195,#scene195.dead .cl195{animation:none}#scene195.dead .fig195{transform:rotate(-6deg)}
-@keyframes walk195{0%,100%{transform:translateY(0) rotate(-1.5deg)}25%{transform:translateY(-4px) rotate(0)}50%{transform:translateY(0) rotate(1.5deg)}75%{transform:translateY(-4px) rotate(0)}}
+.bd195 .lg195,.bd195 .am195{transform-box:fill-box;transform-origin:50% 8%}
+/* 預設站姿：呼吸 */
+.fig195{animation:breath195 3s ease-in-out infinite}
+@keyframes breath195{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.015)}}
+@keyframes sw195{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}}
+@keyframes bob195{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* 走路 */
+.pose-walk .lg195.l,.pose-walk .am195.r{animation:sw195 .7s ease-in-out infinite}.pose-walk .lg195.r,.pose-walk .am195.l{animation:sw195 .7s ease-in-out infinite reverse}.pose-walk .fig195{animation:bob195 .35s ease-in-out infinite}
+/* 書桌類：桌子遮住下半身 */
+.pose-study .pr195.desk,.pose-work .pr195.desk,.pose-eat .pr195.desk{left:10px;bottom:0;width:120px;height:44px}
+.pose-study .pr195.book{left:50px;bottom:38px;width:40px}.pose-work .pr195.lap{left:48px;bottom:40px;width:44px}.pose-eat .pr195.bowl{left:55px;bottom:42px;width:30px}
+.pose-study .am195.l{transform:rotate(-30deg)}.pose-study .am195.r{transform:rotate(30deg);animation:wr195 2.4s ease-in-out infinite}
+.pose-work .am195.l{animation:ty195 .22s linear infinite}.pose-work .am195.r{animation:ty195 .22s linear infinite reverse}
+@keyframes ty195{0%,100%{transform:rotate(26deg)}50%{transform:rotate(36deg)}}
+@keyframes wr195{0%,100%{transform:rotate(26deg)}50%{transform:rotate(38deg)}}
+.pose-work .fig195,.pose-study .fig195{animation:breath195 2s infinite}
+.pose-work .scr,.pose-phone .scr{animation:scr195 1.4s ease-in-out infinite}@keyframes scr195{50%{fill:#cfe9ff}}
+.pose-eat .am195.r{animation:eat195 2.2s ease-in-out infinite}.pose-eat .am195.l{transform:rotate(-24deg)}
+@keyframes eat195{0%,45%,100%{transform:rotate(24deg)}60%,80%{transform:rotate(150deg)}}
+/* 喝茶、滑手機、看書 */
+.pose-tea .am195.r{animation:eat195 3s ease-in-out infinite}.pose-tea .pr195.cup{left:58px;bottom:44px;width:20px;animation:cupm195 3s ease-in-out infinite}
+@keyframes cupm195{0%,45%,100%{transform:translate(18px,16px)}60%,80%{transform:translate(2px,-30px)}}
+.pose-tea .stm path,.pose-tea .stm{animation:stm195 1.6s ease-in-out infinite}@keyframes stm195{50%{opacity:.3}}
+.pose-phone .am195.r{transform:rotate(125deg)}.pose-phone .pr195.phone{left:54px;bottom:52px;width:12px;transform:rotate(8deg)}.pose-phone .fig195{animation:breath195 2.2s infinite}
+.pose-read .am195.r{transform:rotate(105deg)}.pose-read .am195.l{transform:rotate(-105deg)}.pose-read .pr195.book{left:50px;bottom:36px;width:40px;animation:bob195 2.6s ease-in-out infinite}
+/* 睡覺 */
+.pose-sleep .fig195{transform:translate(-4px,-14px) rotate(-90deg);transform-origin:50% 55%;animation:none}.pose-sleep .am195,.pose-sleep .lg195{animation:none}
+.pose-sleep .pr195.bed{left:-6px;bottom:0;width:150px}.pose-sleep .pr195.blank{left:34px;bottom:12px;width:100px;animation:bth195 3s ease-in-out infinite}
+@keyframes bth195{50%{transform:scaleY(1.08)}}
+.zzz{left:100px;top:-4px}.zzz span{position:absolute;font-weight:700;color:#7a8fb0;animation:zz195 2.4s ease-out infinite;opacity:0}.zzz span:nth-child(2){animation-delay:.8s;font-size:12px}.zzz span:nth-child(3){animation-delay:1.6s;font-size:10px}
+@keyframes zz195{0%{opacity:0;transform:translate(0,12px)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-22px)}}
+/* 運動、跳舞、招手 */
+.pose-jack .fig195{animation:jh195 .8s ease-in-out infinite}.pose-jack .am195.r{animation:jaR195 .8s ease-in-out infinite}.pose-jack .am195.l{animation:jaL195 .8s ease-in-out infinite}.pose-jack .lg195.l{animation:jlL195 .8s ease-in-out infinite}.pose-jack .lg195.r{animation:jlR195 .8s ease-in-out infinite}
+@keyframes jh195{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes jaR195{0%,100%{transform:rotate(0)}50%{transform:rotate(-150deg)}}@keyframes jaL195{0%,100%{transform:rotate(0)}50%{transform:rotate(150deg)}}@keyframes jlL195{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}@keyframes jlR195{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+.pose-dance .fig195{animation:dn195 .9s ease-in-out infinite}.pose-dance .am195.r{animation:jaR195 .9s ease-in-out infinite}.pose-dance .am195.l{animation:jaL195 .9s ease-in-out infinite reverse}.pose-dance .lg195.l{animation:sw195 .9s ease-in-out infinite}.pose-dance .lg195.r{animation:sw195 .9s ease-in-out infinite reverse}
+@keyframes dn195{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-6px)}}
+.pose-wave .am195.r{animation:wv195 .7s ease-in-out infinite;transform:rotate(-140deg)}@keyframes wv195{0%,100%{transform:rotate(-125deg)}50%{transform:rotate(-165deg)}}
+/* 玩球 */
+.pose-play .pr195.ball{left:92px;bottom:0;width:22px;animation:ballb195 .9s cubic-bezier(.3,0,.6,1) infinite}@keyframes ballb195{0%,100%{transform:translateY(0)}50%{transform:translateY(-46px)}}
+.pose-play .am195.r{animation:jaR195 .9s ease-in-out infinite}.pose-play .am195.l{animation:jaL195 .9s ease-in-out infinite}.pose-play .fig195{animation:jh195 .9s ease-in-out infinite}
+/* 釣魚 */
+.pose-fish .pr195.rod{left:70px;bottom:20px;width:90px}.pose-fish .pr195.water{left:92px;bottom:-2px;width:80px}.pose-fish .am195.r{transform:rotate(70deg);animation:fi195 3s ease-in-out infinite}.pose-fish .am195.l{transform:rotate(30deg)}.pose-fish .bob{animation:bobw195 1.8s ease-in-out infinite}
+@keyframes fi195{0%,100%{transform:rotate(66deg)}50%{transform:rotate(80deg)}}@keyframes bobw195{50%{transform:translateY(4px)}}
+/* 太極、坐椅 */
+.pose-taichi .fig195{animation:tc195 4s ease-in-out infinite}.pose-taichi .am195.r{animation:tcR195 4s ease-in-out infinite}.pose-taichi .am195.l{animation:tcL195 4s ease-in-out infinite}.pose-taichi .lg195.l{transform:rotate(8deg)}.pose-taichi .lg195.r{transform:rotate(-8deg)}
+@keyframes tc195{0%,100%{transform:translateX(-5px) scaleY(.97)}50%{transform:translateX(5px) scaleY(.97)}}@keyframes tcR195{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(-95deg)}}@keyframes tcL195{0%,100%{transform:rotate(95deg)}50%{transform:rotate(20deg)}}
+.pose-rock .pr195.chair{left:30px;bottom:0;width:80px;transform-origin:50% 100%;animation:rk195 2.8s ease-in-out infinite}.pose-rock .fig195{animation:rk195 2.8s ease-in-out infinite;transform-origin:50% 100%}.pose-rock .am195.l{transform:rotate(-20deg)}.pose-rock .am195.r{transform:rotate(20deg)}
+@keyframes rk195{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes shad195{0%,100%{transform:scaleX(1);opacity:.35}25%,75%{transform:scaleX(.85);opacity:.25}}
 @keyframes scroll195{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes cloud195{from{transform:translateX(0)}to{transform:translateX(480px)}}
@@ -17140,7 +17231,7 @@ try{const st=document.createElement('style');st.textContent=`
 @keyframes hit195{0%,100%{transform:none}20%{transform:translateX(-7px) rotate(-5deg)}45%{transform:translateX(6px) rotate(4deg)}70%{transform:translateX(-3px)}}
 @keyframes hop195{0%,100%{transform:none}30%{transform:translateY(-14px)}55%{transform:none}75%{transform:translateY(-7px)}}
 @keyframes fx195{0%{opacity:0;transform:translateY(8px)}25%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
-@media (prefers-reduced-motion:reduce){.fig195,.sh195,.near195,.cl195,.sun195,.lg195,.am195{animation:none!important}}`;document.head.appendChild(st)}catch(e){}
+@media (prefers-reduced-motion:reduce){.fig195,.sh195,.near195,.cl195,.sun195,.lg195,.am195,.pr195,.cap195{animation:none!important}.cap195{opacity:1}}`;document.head.appendChild(st)}catch(e){}
 
 </script>
 </body>
